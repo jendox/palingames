@@ -1,6 +1,7 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models.functions import Upper
+from django.utils import formats, timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
@@ -15,6 +16,13 @@ class PromoCode(TimeStampedModel):
     )
     is_reward = models.BooleanField(_("Промокод-награда"), default=False)
     is_active = models.BooleanField(_("Активен"), default=True)
+    show_in_site_banner = models.BooleanField(
+        _("Показывать в баннере на сайте"),
+        default=False,
+        help_text=_(
+            "Узкая панель вверху страниц магазина. Одновременно может быть включён только один промокод.",
+        ),
+    )
     starts_at = models.DateTimeField(_("Действует с"), null=True, blank=True)
     ends_at = models.DateTimeField(_("Действует до"), null=True, blank=True)
     min_order_amount = models.DecimalField(
@@ -69,6 +77,27 @@ class PromoCode(TimeStampedModel):
         self.code = self.code.strip().upper()
         self.assigned_email = self.assigned_email.strip().lower()
         super().save(*args, **kwargs)
+        if self.show_in_site_banner:
+            PromoCode.objects.filter(show_in_site_banner=True).exclude(pk=self.pk).update(show_in_site_banner=False)
+
+    def site_banner_headline(self) -> str:
+        note = (self.note or "").strip()
+        discount_part = f"{self.discount_percent}%"
+        if self.ends_at:
+            ends_local = timezone.localtime(self.ends_at)
+            ends_label = formats.date_format(ends_local, "j E")
+            discount_part = f"{discount_part} до {ends_label}"
+        if note:
+            return f"{note} {discount_part}"
+        return discount_part
+
+    def site_banner_message(self) -> str:
+        return f"{self.site_banner_headline()} — промокод {self.code}"
+
+    @property
+    def site_banner_dismiss_key(self) -> str:
+        updated_ts = int(self.updated_at.timestamp()) if self.updated_at else 0
+        return f"{self.pk}:{updated_ts}"
 
 
 class PromoCodeRedemption(TimeStampedModel):

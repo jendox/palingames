@@ -53,3 +53,16 @@ def support_contact(request):
         "support_telegram_url": settings.SUPPORT_TELEGRAM_URL,
         "support_instagram_url": settings.SUPPORT_INSTAGRAM_URL,
     }
+
+
+def promo_site_banner(request):
+    from apps.promocodes.banner import build_site_banner_context, get_active_site_banner_promo
+
+    if request.path.startswith("/admin/"):
+        return {"promo_site_banner": None}
+
+    promo = get_active_site_banner_promo()
+    if promo is None:
+        return {"promo_site_banner": None}
+
+    return {"promo_site_banner": build_site_banner_context(promo)}

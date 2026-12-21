@@ -121,6 +121,7 @@ TEMPLATES = [
                 "apps.core.context_processors.default_currency",
                 "apps.core.context_processors.seo_defaults",
                 "apps.core.context_processors.support_contact",
+                "apps.core.context_processors.promo_site_banner",
             ],
         },
     },
