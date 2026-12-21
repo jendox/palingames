@@ -1,0 +1,60 @@
+{% load i18n static %}
+<div
+  id="promo-site-banner"
+  class="relative z-[60] hidden bg-[var(--color-turquoise)] text-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+  role="region"
+  aria-label="{% trans 'Акция' %}"
+  data-promo-site-banner
+  data-promo-dismiss-key="{{ promo_site_banner.dismiss_key }}"
+  data-promo-code="{{ promo_site_banner.code }}"
+>
+  <div class="mx-auto max-w-6xl px-3 py-2.5 min-[1024px]:px-4 min-[1024px]:py-3">
+    <div class="flex items-start gap-2 min-[1024px]:items-center min-[1024px]:gap-3">
+      <p
+        class="min-w-0 flex-1 text-center text-[12px] font-semibold leading-[16px] min-[1024px]:text-left min-[1024px]:text-[14px] min-[1024px]:leading-[20px]"
+        data-promo-site-banner-message
+      >
+        {{ promo_site_banner.message }}
+      </p>
+      <div class="flex shrink-0 items-center gap-1 min-[1024px]:gap-1.5">
+        <div class="relative">
+          <button
+            type="button"
+            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] bg-white/15 transition hover:bg-white/25 min-[1024px]:h-8 min-[1024px]:w-8"
+            aria-label="{% trans 'Скопировать промокод' %}"
+            data-promo-site-banner-copy
+          >
+            <img
+              src="{% static 'images/icons/share.svg' %}"
+              alt=""
+              class="size-[18px] brightness-0 invert min-[1024px]:size-[16px]"
+              aria-hidden="true"
+              draggable="false"
+            >
+          </button>
+          <span
+            class="pointer-events-none absolute right-0 top-full z-10 mt-1 hidden whitespace-nowrap rounded-[8px] bg-[var(--color-white)] px-2 py-1 text-[11px] font-bold leading-none text-[var(--color-purple)] shadow-md min-[1024px]:right-1/2 min-[1024px]:translate-x-1/2"
+            data-promo-site-banner-copy-feedback
+          >
+            {% trans "Скопировано" %}
+          </span>
+        </div>
+        <button
+          type="button"
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] bg-white/10 transition hover:bg-white/20 min-[1024px]:h-8 min-[1024px]:w-8"
+          aria-label="{% trans 'Закрыть' %}"
+          data-promo-site-banner-dismiss
+        >
+          <img
+            src="{% static 'images/icons/close-icon.svg' %}"
+            alt=""
+            class="size-[18px] brightness-0 invert min-[1024px]:size-[16px]"
+            aria-hidden="true"
+            draggable="false"
+          >
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/promo-site-banner.js' %}" defer></script>
