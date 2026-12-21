@@ -80,7 +80,7 @@ class PromoCode(TimeStampedModel):
         if self.show_in_site_banner:
             PromoCode.objects.filter(show_in_site_banner=True).exclude(pk=self.pk).update(show_in_site_banner=False)
 
-    def site_banner_message(self) -> str:
+    def site_banner_headline(self) -> str:
         note = (self.note or "").strip()
         discount_part = f"{self.discount_percent}%"
         if self.ends_at:
@@ -88,10 +88,11 @@ class PromoCode(TimeStampedModel):
             ends_label = formats.date_format(ends_local, "j E")
             discount_part = f"{discount_part} до {ends_label}"
         if note:
-            headline = f"{note} {discount_part}"
-        else:
-            headline = discount_part
-        return f"{headline} — промокод {self.code}"
+            return f"{note} {discount_part}"
+        return discount_part
+
+    def site_banner_message(self) -> str:
+        return f"{self.site_banner_headline()} — промокод {self.code}"
 
     @property
     def site_banner_dismiss_key(self) -> str:

@@ -24,6 +24,7 @@ def build_site_banner_context(promo: PromoCode) -> dict[str, str | int]:
     return {
         "promo_id": promo.pk,
         "code": promo.code,
+        "headline": promo.site_banner_headline(),
         "message": promo.site_banner_message(),
         "dismiss_key": promo.site_banner_dismiss_key,
     }
